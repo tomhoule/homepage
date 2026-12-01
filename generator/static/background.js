@@ -2,6 +2,7 @@
     const canvas = document.querySelector(".background-ornament");
     const content = document.querySelector(".content-column");
     const desktop = window.matchMedia("(min-width: 64.001rem)");
+    const dark = window.matchMedia("(prefers-color-scheme: dark)");
 
     if (!canvas || !content) return;
 
@@ -90,8 +91,10 @@
 
         const ctx = canvas.getContext("2d");
         ctx.scale(ratio, ratio);
+        const style = getComputedStyle(document.documentElement);
         ctx.lineWidth = 1;
-        ctx.strokeStyle = "rgb(48 44 36 / 35%)";
+        ctx.strokeStyle = style.getPropertyValue("--ornament-stroke");
+        ctx.globalAlpha = Number(style.getPropertyValue("--ornament-opacity")) || 1;
 
         scatter(ctx, 0, bounds.left, height, radius, random);
         scatter(ctx, bounds.right, width, height, radius, random);
@@ -103,6 +106,7 @@
     };
 
     desktop.addEventListener("change", scheduleDraw);
+    dark.addEventListener("change", scheduleDraw);
     window.addEventListener("resize", scheduleDraw, { passive: true });
     new ResizeObserver(scheduleDraw).observe(content);
 

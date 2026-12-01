@@ -1,6 +1,24 @@
 :root {
+    color-scheme: light dark;
+
     --foreground: #171512;
     --header-border: #c9bda8;
+    --heading-2: #2f4027;
+    --heading-3: #46543b;
+    --link: #36552d;
+    --link-decoration: #829b70;
+    --link-visited: #624c66;
+    --link-visited-decoration: #9b849d;
+    --link-hover: #243e1f;
+    --muted: #58634f;
+    --date: #646057;
+    --footer: #777168;
+    --endnotes: #5f5a52;
+    --code-border: #b8aa80;
+    --code-foreground: #573811;
+    --code-background: #fff4bf;
+    --ornament-stroke: rgb(48 44 36 / 35%);
+    --ornament-opacity: 1;
     --font-stack:
           /* 1. Primary Favorites */
           "IBM Plex Sans", "Source Sans 3", "Source Sans 3 Variable", "Noto Sans", "Noto Sans Variable", "Source Sans Pro",
@@ -17,6 +35,7 @@
     --font-ui: var(--font-stack);
     --column-width: 88ch;
     --page-edge-light: #e4e7d4;
+    --page-edge-middle: #d6d5c0;
     --page-edge-dark: #c2c0ab;
     --column-background: #fbfaf5;
     --page-margin: clamp(1rem, 5vw, 5rem);
@@ -35,6 +54,47 @@
     font-variant-numeric: tabular-nums;
 }
 
+@media (prefers-color-scheme: dark) {
+    :root {
+        --foreground: #e6e1d3;
+        --header-border: #4a4436;
+        --heading-2: #b4c79a;
+        --heading-3: #a3ae8f;
+        --link: #a8c98c;
+        --link-decoration: #5d7a4c;
+        --link-visited: #c9a9cd;
+        --link-visited-decoration: #7f6683;
+        --link-hover: #cfe6b8;
+        --muted: #9ea78f;
+        --date: #a29c8f;
+        --footer: #8f897d;
+        --endnotes: #b0aa9d;
+        --code-border: #6b5a2e;
+        --code-foreground: #f2d58c;
+        --code-background: #332c1a;
+        --ornament-stroke: rgb(0 0 0 / 45%);
+        --ornament-opacity: 0.72;
+        --page-edge-light: #1c1e16;
+        --page-edge-middle: #151710;
+        --page-edge-dark: #0e0f0b;
+        --column-background: #252420;
+    }
+
+    hr {
+        border: 0;
+        border-block-start: 1px solid var(--header-border);
+    }
+
+    /* Typst bakes light-theme syntax colors into inline styles. */
+    pre [style*="#d73948"] { color: #f0828b !important; }
+    pre [style*="#198810"] { color: #8fd47f !important; }
+    pre [style*="#8b41b1"] { color: #c79be0 !important; }
+    pre [style*="#74747c"] { color: #9a9aa3 !important; }
+    pre [style*="#4b69c6"] { color: #8fa8f0 !important; }
+    pre [style*="#b60157"] { color: #f07aa8 !important; }
+    pre [style*="#301414"] { color: var(--foreground) !important; }
+}
+
 body {
     position: relative;
     min-height: 100vh;
@@ -42,7 +102,7 @@ body {
     background: linear-gradient(
         105deg,
         var(--page-edge-light) 0%,
-        #d6d5c0 52%,
+        var(--page-edge-middle) 52%,
         var(--page-edge-dark) 100%
     );
 }
@@ -65,7 +125,7 @@ h1 {
 
 h2 {
     margin-block: 2.5rem 0.75rem;
-    color: #2f4027;
+    color: var(--heading-2);
     font-size: 1.55rem;
     font-weight: 500;
     letter-spacing: -0.01em;
@@ -73,7 +133,7 @@ h2 {
 
 h3 {
     margin-block: 2rem 0.5rem;
-    color: #46543b;
+    color: var(--heading-3);
     font-size: 1rem;
     font-weight: 500;
     letter-spacing: 0.08em;
@@ -81,26 +141,26 @@ h3 {
 }
 
 a {
-    color: #36552d;
-    text-decoration-color: #829b70;
+    color: var(--link);
+    text-decoration-color: var(--link-decoration);
     text-decoration-thickness: 0.08em;
     text-underline-offset: 0.16em;
     text-decoration-skip-ink: auto;
 }
 
 a:visited {
-    color: #624c66;
-    text-decoration-color: #9b849d;
+    color: var(--link-visited);
+    text-decoration-color: var(--link-visited-decoration);
 }
 
 a:hover {
-    color: #243e1f;
+    color: var(--link-hover);
     text-decoration-color: currentColor;
     text-decoration-thickness: 0.12em;
 }
 
 a:focus-visible {
-    outline: 3px solid #36552d;
+    outline: 3px solid var(--link);
     outline-offset: 3px;
     border-radius: 0.1em;
 }
@@ -192,7 +252,7 @@ a:focus-visible {
 
 .site-nav a {
     color: inherit;
-    text-decoration-color: #829b70;
+    text-decoration-color: var(--link-decoration);
 }
 
 .site-nav a:hover {
@@ -240,7 +300,7 @@ article {
 .section-kicker {
     margin-block: 0 0.45rem;
     font-family: var(--font-ui);
-    color: #58634f;
+    color: var(--muted);
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -279,7 +339,7 @@ article {
 
 .post-meta time,
 .post-list time {
-    color: #646057;
+    color: var(--date);
     font-family: var(--font-ui);
     font-size: 0.85rem;
     font-variant-numeric: tabular-nums;
@@ -300,7 +360,7 @@ article {
     max-width: var(--column-width);
     margin-inline: auto;
     padding: 3rem 1rem 1.5rem;
-    color: #777168;
+    color: var(--footer);
     text-align: left;
 }
 
@@ -323,7 +383,7 @@ sup[role="doc-noteref"] {
 
 sup[role="doc-noteref"] a,
 sup[role="doc-backlink"] a {
-    color: #58634f;
+    color: var(--muted);
     text-decoration: none;
 }
 
@@ -331,7 +391,7 @@ section[role="doc-endnotes"] {
     margin-block-start: 3.5rem;
     padding-block-start: 1.25rem;
     border-block-start: 1px solid var(--header-border);
-    color: #5f5a52;
+    color: var(--endnotes);
     font-size: 0.88rem;
     line-height: 1.45;
 }
@@ -368,10 +428,10 @@ pre {
 
 code:not(pre code) {
     padding: 0.05em 0.3em;
-    border: 1px solid #b8aa80;
+    border: 1px solid var(--code-border);
     border-radius: 0.2em;
-    color: #573811;
-    background-color: #fff4bf;
+    color: var(--code-foreground);
+    background-color: var(--code-background);
     box-decoration-break: clone;
 }
 
